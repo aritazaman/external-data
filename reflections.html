@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reflection</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-50">
+    <!-- Navigation Bar -->
+    <nav class="bg-blue-600 text-white shadow-lg">
+        <div class="container mx-auto px-4 py-4">
+            <div class="flex justify-between items-center">
+                <h1 class="text-2xl font-bold">My Site</h1>
+                <ul class="flex space-x-6">
+                    <li><a href="index.html" class="hover:bg-blue-700 px-3 py-2 rounded transition">Home</a></li>
+                    <li><a href="reflections.html" class="hover:bg-blue-700 px-3 py-2 rounded transition">Reflection</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="container mx-auto px-4 py-12">
+        <div class="bg-white rounded-lg shadow-md p-8">
+            <h2 class="text-3xl font-bold text-gray-800 mb-4">Reflection</h2>
+            <p class="text-gray-600 text-lg leading-relaxed">
+                <strong>Claude Haiku 4.5:</strong> <br>
+                Prompt: "create an HTML page. Add the Tailwind CSS CDN link, and add some basic styling to the page. on the navigation bar, add another page link to Reflection (reflections.html). add the same CSS styling to that page."
+                <br>
+                <strong>GPT 4o:</strong> <br>
+                Prompt: "create an HTML page (index1.html). Add the Tailwind CSS CDN link, and add some basic styling to the page. on the navigation bar, add another page link to Reflection (reflections1.html). add the same CSS styling to that page."
+                <br>
+                <br>
+                Although the prompts were indentical (besides telling GPT-4o to generate index1.html instead of index.html, as I didn't want it to rewrite the index.html file), both AI models generated the same exact HTML page and styling. The UI of both pages also looks very AI generated.
+                My guess as to why both models generated the same page is that they both have been trained on a large dataset of HTML pages and have learned to generate similar layouts and styles when given similar prompts. 
+                There might be a chance that the AI model looks to see what is in the repo already, and takes that into account for the next prompts. That would explain why both models generated the same page, as they both would have seen the same index.html file and used that as a reference for generating an identical index1.html file. However, I don't know if that's the the case.
+                <br>
+                <br>
+                GPT-5.2 also helped me debug some issues I had with displaying data from the API. It explained how I can look at errors from the console, and then using those errors it gave a me a good explanation on what was going wrong:
+                <br>
+                🚨 The REAL problem is this line: <br>
+
+                Uncaught ReferenceError: fetchPosts is not defined <br>
+
+                Everything else (“posts not defined”, “loading not defined”, etc.) is just Alpine freaking out because your component never loaded. <br>
+
+                So this is no longer a server issue, Live Server issue, or Chrome issue. <br>
+
+                👉 Your script.js is loading, but Alpine still doesn’t know about your components.
+                That means the way they’re being registered is wrong.
+                <br>
+                <br>
+                GPT-5.2 explained that I need to make sure that the script.js file was loaded after Alpine.js, so that the components would be registered correctly. After I fixed that, everything worked.
+
+            </p>
+        </div>
+    </main>
+</body>
+</html>

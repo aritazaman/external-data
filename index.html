@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+
+</head>
+<body class="bg-gray-50">
+    <!-- Navigation Bar -->
+    <nav class="bg-blue-600 text-white shadow-lg">
+        <div class="container mx-auto px-4 py-4">
+            <div class="flex justify-between items-center">
+                <h1 class="text-2xl font-bold">My Site</h1>
+                <ul class="flex space-x-6">
+                    <li><a href="index.html" class="hover:bg-blue-700 px-3 py-2 rounded transition">Home</a></li>
+                    <li><a href="reflections.html" class="hover:bg-blue-700 px-3 py-2 rounded transition">Reflection</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="container mx-auto px-4 py-12">
+        <!-- Posts Section -->
+        <div class="bg-white rounded-lg shadow-md p-8 mb-8">
+            <h2 class="text-3xl font-bold text-gray-800 mb-6">Posts</h2>
+            <div x-data="postsComponent()" x-init="fetchPosts()">
+                <div x-show="loading" class="text-center py-8">
+                    <p class="text-gray-600">Loading posts...</p>
+                </div>
+                <div x-show="error" class="bg-red-100 border border-red-400 text-red-700 p-4 rounded">
+                    <p x-text="error"></p>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6" x-show="!loading && !error">
+                    <template x-for="post in posts.slice(0, 4)" :key="post.id">
+                        <div class="border-l-4 border-blue-500 bg-blue-50 p-4 rounded hover:shadow-md transition">
+                            <h3 class="text-lg font-semibold text-gray-800 mb-2" x-text="post.title"></h3>
+                            <p class="text-gray-700 text-sm" x-text="post.body"></p>
+                            <p class="text-xs text-gray-500 mt-3">Post ID: <span x-text="post.id"></span></p>
+                        </div>
+                    </template>
+                </div>
+            </div>
+        </div>
+
+        <!-- Users Section -->
+        <div class="bg-white rounded-lg shadow-md p-8">
+            <h2 class="text-3xl font-bold text-gray-800 mb-6">Users</h2>
+            <div x-data="usersComponent()" x-init="fetchUsers()">
+                <div x-show="loading" class="text-center py-8">
+                    <p class="text-gray-600">Loading users...</p>
+                </div>
+                <div x-show="error" class="bg-red-100 border border-red-400 text-red-700 p-4 rounded">
+                    <p x-text="error"></p>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4" x-show="!loading && !error">
+                    <template x-for="user in users" :key="user.id">
+                        <div class="bg-gradient-to-br from-green-50 to-green-100 border border-green-200 p-4 rounded-lg hover:shadow-lg transition">
+                            <p class="font-semibold text-gray-800" x-text="user.name"></p>
+                            <p class="text-sm text-gray-600 mb-2" x-text="user.username"></p>
+                            <p class="text-sm text-blue-600" x-text="user.email"></p>
+                            <p class="text-xs text-gray-500 mt-3"> <span x-text="user.phone"></span></p>
+                        </div>
+                    </template>
+                </div>
+            </div>
+        </div>
+
+    </main>
+    <script src="script.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+</body>
+</html>
